@@ -67,7 +67,8 @@
       "packages/*",
       "packages/@types/*",
       "web",
-      "benchmark"
+      "benchmark",
+      "component-modules"
     ]
   },
   "resolutions": {
