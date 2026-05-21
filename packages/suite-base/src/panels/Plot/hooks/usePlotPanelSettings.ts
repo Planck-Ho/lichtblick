@@ -19,13 +19,9 @@ import {
   HandleUpdateAction,
 } from "@lichtblick/suite-base/panels/Plot/types";
 import { buildSettingsTree } from "@lichtblick/suite-base/panels/Plot/utils/buildSettingsTree";
-import {
-  assignDefaultColorsToSeries,
-  handleReorderSeriesAction,
-} from "@lichtblick/suite-base/panels/utils";
+import { handleReorderSeriesAction } from "@lichtblick/suite-base/panels/utils";
 import { usePanelSettingsTreeUpdate } from "@lichtblick/suite-base/providers/PanelStateContextProvider";
 import { SaveConfig } from "@lichtblick/suite-base/types/panels";
-import { lineColors } from "@lichtblick/suite-base/util/plotColors";
 
 import { PlotConfig, PlotLegendDisplay } from "../utils/config";
 
@@ -62,11 +58,7 @@ export function handleAddSeriesAction({ draft }: HandleAction): void {
   if (draft.paths.length === 0) {
     draft.paths.push({ ...DEFAULT_PLOT_PATH });
   }
-  const newIndex = draft.paths.length;
-  draft.paths.push({
-    ...DEFAULT_PLOT_PATH,
-    color: lineColors[newIndex % lineColors.length],
-  });
+  draft.paths.push({ ...DEFAULT_PLOT_PATH });
 }
 
 export function handleDeleteSeriesAction({ draft, index }: HandleDeleteSeriesAction): void {
@@ -106,7 +98,6 @@ export default function usePlotPanelSettings(
         const targetIndex = Number(payload.targetPath[1]);
         saveConfig(
           produce<PlotConfig>((draft) => {
-            assignDefaultColorsToSeries(draft.paths);
             handleReorderSeriesAction(draft, sourceIndex, targetIndex);
           }),
         );
