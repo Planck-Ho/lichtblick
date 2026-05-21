@@ -85,13 +85,12 @@ export const useStyles = makeStyles()((theme) => ({
   },
 
   nodeHeaderToggle: {
-    display: "grid",
+    display: "flex",
     alignItems: "center",
-    gridTemplateColumns: "auto auto auto 1fr",
+    gap: 0,
     opacity: 0.6,
     userSelect: "none",
     width: "100%",
-    minWidth: 0,
   },
   nodeHeaderToggleHasProperties: {
     cursor: "pointer",
